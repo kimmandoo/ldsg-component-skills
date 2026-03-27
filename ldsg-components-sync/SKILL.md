@@ -1,4 +1,4 @@
-﻿---
+---
 name: ldsg-components-sync
 description: Refresh the local LDSG component corpus from the live LINE design system site. Use when Codex needs to re-fetch LDSG component page-data, regenerate the sibling `ldsg-components` references, detect source-shape changes, or repair stale extracted LDSG docs.
 ---
