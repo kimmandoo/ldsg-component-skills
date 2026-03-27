@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "LDSG Components Sync"
+  short_description: "Refresh the local LDSG component corpus from the live site."
+  default_prompt: "Use $ldsg-components-sync to refresh the local LDSG component references from the live site."
+
+policy:
+  allow_implicit_invocation: true

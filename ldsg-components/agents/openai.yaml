@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "LDSG Components"
+  short_description: "Choose and review LDSG components from a local corpus."
+  default_prompt: "Use $ldsg-components to choose and apply the right LINE LDSG component for this UI task."
+
+policy:
+  allow_implicit_invocation: true
