@@ -1,6 +1,6 @@
 ---
 name: ldsg-components
-description: Choose, implement, and review LINE LDSG components using a local extracted corpus. Use when Codex needs to select the right LDSG component for a UI, compare neighboring LDSG components, apply LDSG component rules during web, Android, or Flutter implementation, or review screens and code against LDSG anatomy, states, behavior, design specs, do/don't guidance, and code-tab notes where available.
+description: Choose, implement, and review LINE LDSG components using a local extracted corpus. Use when Codex needs to select the right LDSG component for a UI, compare neighboring LDSG components, apply LDSG component rules during web, iOS, Android, or Flutter implementation, or review screens and code against LDSG anatomy, states, behavior, design specs, do/don't guidance, and code-tab notes where available.
 ---
 
 # LDSG Components
@@ -9,14 +9,14 @@ description: Choose, implement, and review LINE LDSG components using a local ex
 
 Use this skill when the task is about choosing, applying, or reviewing a component from the LINE Design System for Global Family Service (LDSG).
 
-The local corpus is extracted from the LDSG Components site, but this skill is not limited to web implementations. Use it to translate LDSG guidance into Android View/XML, Jetpack Compose, and Flutter code while keeping LDSG anatomy, states, behavior, specs, and do/don't rules as the source of truth.
+The local corpus is extracted from the LDSG Components site, but this skill is not limited to web implementations. Use it to translate LDSG guidance into iOS UIKit, SwiftUI, Android View/XML, Jetpack Compose, and Flutter code while keeping LDSG anatomy, states, behavior, specs, and do/don't rules as the source of truth.
 
 ## Quick Start
 
 - Read `references/inventory.md` first to see the available component families and local reference paths.
 - For choice problems, read `references/decision-matrix.md` first, then load only the candidate component files.
 - For implementation or review problems, load the target component file directly and use `references/glossary.md` when the source section names need clarification.
-- For Android or Flutter work, treat the LDSG component reference as the behavioral spec, then map it to native platform primitives instead of copying web-oriented structure literally.
+- For iOS, Android, or Flutter work, read `references/platform-translation-guide.md` and treat the LDSG component reference as the behavioral spec, then map it to native platform primitives instead of copying web-oriented structure literally.
 
 ## Workflows
 
@@ -34,15 +34,17 @@ The local corpus is extracted from the LDSG Components site, but this skill is n
 3. Treat fixed constraints as non-negotiable and customization notes as the allowed variation surface.
 4. If the reference lists a linked dependency, read the matching file in `references/exceptions/`.
 
-### Implement For Android Or Flutter
+### Implement For iOS, Android, Or Flutter
 
-1. Read the target component reference file and `references/glossary.md`.
+1. Read the target component reference file, `references/platform-translation-guide.md`, and `references/glossary.md`.
 2. Map LDSG anatomy and behavior to the closest platform primitive:
+   - iOS UIKit: `UIView`/`UIViewController` compositions, `UICollectionView` or `UITableView`, presentation controllers, navigation bars, and platform accessibility APIs.
+   - SwiftUI: view composition, state bindings, modifiers, `NavigationStack`, sheet or full-screen presentation, and accessibility modifiers.
    - Android Views/XML: Material components, custom views, RecyclerView-based compositions, dialogs/sheets, navigation chrome.
    - Jetpack Compose: composables, state hoisting, modifiers, semantics, Scaffold/navigation patterns.
    - Flutter: Material/Cupertino widgets, widget composition, ThemeData, semantics, Navigator/Scaffold patterns.
 3. Preserve LDSG-defined states, hierarchy, sizing constraints, and interaction rules even when the platform API uses different names.
-4. Prefer platform-native implementation details only where LDSG does not fix the behavior. Match LDSG intent first, then choose the most idiomatic Android or Flutter expression.
+4. Prefer platform-native implementation details only where LDSG does not fix the behavior. Match LDSG intent first, then choose the most idiomatic iOS, Android, or Flutter expression.
 5. When the component is marked mobile-only or has explicit OS differences, keep those distinctions visible in the implementation plan and code review.
 
 ### Review A Screen Or Code Path
@@ -52,11 +54,13 @@ The local corpus is extracted from the LDSG Components site, but this skill is n
 3. Call out specific LDSG mismatches, not general design taste.
 4. When a mismatch is allowed by customization guidance, say that explicitly.
 
-### Review Android Or Flutter Code
+### Review iOS, Android, Or Flutter Code
 
-1. Read the component reference file for the target component plus any linked exception note.
+1. Read the component reference file for the target component, `references/platform-translation-guide.md`, and any linked exception note.
 2. Compare the platform implementation against LDSG anatomy, state model, behavior, accessibility expectations, and sizing constraints.
 3. Check platform-specific concerns explicitly:
+   - iOS: safe areas, presentation and dismissal behavior, Dynamic Type, VoiceOver semantics, and navigation container behavior.
+   - SwiftUI: state flow, layout constraints, modifier order, safe areas, accessibility modifiers, and navigation or sheet integration.
    - Android: system bars, back handling, touch targets, TalkBack semantics, Material state handling.
    - Compose: recomposition-safe state, semantics, layout constraints, Scaffold/navigation integration.
    - Flutter: widget tree structure, safe areas, semantics, Navigator/overlay behavior, theme consistency.
@@ -65,7 +69,7 @@ The local corpus is extracted from the LDSG Components site, but this skill is n
 ## Platform Translation Rules
 
 - Treat LDSG `Anatomy`, `States`, `Behavior`, `Usage`, `Design Specs`, and `Do / Don't` as the primary spec. Platform component APIs are implementation vehicles, not the source of truth.
-- Match by behavior and role, not by component name alone. For example, an LDSG overlay may map to different Android or Flutter primitives depending on dismissal model, elevation, and interruption level.
+- Match by behavior and role, not by component name alone. For example, an LDSG overlay may map to different iOS, Android, or Flutter primitives depending on dismissal model, elevation, and interruption level.
 - Preserve all user-visible states: default, pressed, focused, selected, disabled, error, loading, expanded, collapsed, or any other state documented in the component reference.
 - Preserve LDSG spacing, typography, icon treatment, and interaction hierarchy, but adapt to platform-safe areas, system bars, density, and accessibility requirements.
 - When LDSG contains OS-specific guidance, keep it explicit. `Top Navigation` includes iOS/Android differences, and some components are marked mobile-only.
@@ -95,6 +99,7 @@ Pay extra attention to platform-sensitive entries:
 
 - `references/inventory.md`: full component inventory and family map.
 - `references/decision-matrix.md`: fast routing for neighboring component choices.
+- `references/platform-translation-guide.md`: native-platform translation defaults, support boundaries, and review checklists for iOS, Android, and Flutter work.
 - `references/glossary.md`: meaning of the recurring LDSG source sections.
 - `references/buttons/*.md`, `references/contents/*.md`, `references/indicators/*.md`, `references/inputs/*.md`, `references/navigations/*.md`, `references/overlays/*.md`: extracted component references.
 - `references/exceptions/*.md`: linked dependency or extraction edge cases.
@@ -103,5 +108,7 @@ Pay extra attention to platform-sensitive entries:
 
 - The corpus is generated from live LDSG Gatsby `page-data.json` payloads and may simplify rich HTML into plain markdown.
 - When a critical detail looks ambiguous, cite the source URL from the component reference and prefer the live LDSG page.
-- The corpus is still LDSG-site-first. Android and Flutter support in this skill means translating LDSG rules into native implementation guidance, not assuming the site already provides platform-specific code.
+- `references/platform-translation-guide.md` is the hand-maintained native overlay for this corpus. Keep it aligned with platform-sensitive component guidance after every refresh.
+- The corpus is still LDSG-site-first. iOS, Android, and Flutter support in this skill means translating LDSG rules into native implementation guidance, not assuming the site already provides platform-specific code.
 - For refresh or regeneration work, switch to `$ldsg-components-sync`.
+

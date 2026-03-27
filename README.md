@@ -1,4 +1,4 @@
-# LDSG Skills
+﻿# LDSG Skills
 
 LINE Design System for Global Family Service (LDSG) `Components` 문서를 로컬 skill과 reference corpus로 쓰기 위한 repo입니다.
 
@@ -9,7 +9,7 @@ LINE Design System for Global Family Service (LDSG) `Components` 문서를 로�
 - `ldsg-components-sync`  
   live LDSG 사이트에서 reference corpus를 **갱신 / 재생성 / 검증**할 때 쓰는 maintenance skill
 
-`ldsg-components`는 웹 UI뿐 아니라 Android View/XML, Jetpack Compose, Flutter 구현/리뷰에도 사용할 수 있습니다. 다만 이는 LDSG 규칙을 네이티브 플랫폼으로 **번역해서 적용**하는 용도이지, Android/Flutter 전용 원문 문서를 제공한다는 뜻은 아닙니다.
+`ldsg-components`는 웹 UI뿐 아니라 Android View/XML, Jetpack Compose, iOS UIKit, SwiftUI, Flutter 구현/리뷰에도 사용할 수 있습니다. 다만 이는 LDSG 규칙을 네이티브 플랫폼으로 **번역해서 적용**하는 용도이지, 특정 플랫폼 전용 원문 문서를 제공한다는 뜻은 아닙니다.
 
 ## Quick Start
 
@@ -25,6 +25,10 @@ Use $ldsg-components to review this popup flow against LDSG rules.
 
 ```text
 Use $ldsg-components to choose the right LDSG component and translate it into Jetpack Compose for this Android screen.
+```
+
+```text
+Use $ldsg-components to choose the right LDSG component and translate it into SwiftUI for this iOS screen.
 ```
 
 ```text
@@ -53,17 +57,25 @@ node ./ldsg-components-sync/scripts/fetch-ldsg-components.mjs
    - `ldsg-components/references/decision-matrix.md`
 3. **이미 타겟 컴포넌트를 알고 있으면**
    - 해당 component file을 직접 읽기
-4. **용어가 헷갈리면**
+4. **iOS / Android / Flutter 구현/리뷰면**
+   - `ldsg-components/references/platform-translation-guide.md`
+5. **용어가 헷갈리면**
    - `ldsg-components/references/glossary.md`
-5. **예외 문맥이 있으면**
+6. **예외 문맥이 있으면**
    - `ldsg-components/references/exceptions/*.md`
 
-### Android / Compose / Flutter에서의 해석 원칙
+### iOS / Android / Flutter에서의 해석 원칙
 
 - LDSG의 `Anatomy`, `States`, `Behavior`, `Usage`, `Design Specs`, `Do / Don't`를 우선 규칙으로 봅니다.
-- Android/Flutter API는 구현 수단이지 원문 spec이 아닙니다.
+- iOS/Android/Flutter API는 구현 수단이지 원문 spec이 아닙니다.
 - 웹 구조를 복제하기보다 LDSG 의도를 platform-native primitive로 번역합니다.
 - iOS/Android 차이, mobile-only 제약, LIFF 같은 특수 맥락은 유지합니다.
+
+### 플랫폼 지원 상태
+
+- **iOS UIKit / SwiftUI**: 지원합니다. 다만 지원 방식은 "LDSG 규칙을 네이티브로 번역해서 구현/리뷰"하는 형태이며, UIKit/SwiftUI 전용 원문 코드 샘플을 제공하는 것은 아닙니다.
+- **Android View/XML / Jetpack Compose**: 지원합니다. iOS/Android 차이와 모바일 동작 규칙은 corpus에 있고, View/Compose 관점의 번역 체크리스트는 `platform-translation-guide.md`에 정리했습니다.
+- **Flutter**: 지원 가능하지만 직접적인 원문 근거는 가장 적습니다. 따라서 Flutter에서는 LDSG 상태/행동 규칙 + `platform-translation-guide.md`의 번역 원칙을 함께 쓰는 것이 기준입니다.
 
 ## 현재 corpus 범위
 
@@ -88,9 +100,11 @@ node ./ldsg-components-sync/scripts/fetch-ldsg-components.mjs
 
 ## 더 자세한 문서
 
+- **Platform translation guide:** [`ldsg-components/references/platform-translation-guide.md`](./ldsg-components/references/platform-translation-guide.md)
 - **Maintainer guide:** [`MAINTAINER.md`](./MAINTAINER.md)
 - `ldsg-components` skill 본문: [`ldsg-components/SKILL.md`](./ldsg-components/SKILL.md)
 - `ldsg-components-sync` skill 본문: [`ldsg-components-sync/SKILL.md`](./ldsg-components-sync/SKILL.md)
+- 원본: [LDSG Components](https://designsystem.line.me/LDSG/components/)
 
 ## Runtime
 

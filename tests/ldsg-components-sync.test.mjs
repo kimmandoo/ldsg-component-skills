@@ -1,4 +1,5 @@
 ﻿import assert from "node:assert/strict";
+import fs from "node:fs";
 
 import {
   htmlToMarkdown,
@@ -136,5 +137,35 @@ const unresolvedConnectorMarkdown = connectorBlockToMarkdown(
   standaloneComponents,
 );
 assert.equal(unresolvedConnectorMarkdown, "");
+
+
+
+const readFile = (file) => fs.readFileSync(new URL(file, import.meta.url), "utf8");
+
+const readme = readFile("../README.md");
+assert.match(readme, /`MAINTAINER\.md`\]\(\.\/MAINTAINER\.md\)/);
+assert.match(readme, /platform-translation-guide\.md/);
+
+const ldsgSkill = readFile("../ldsg-components/SKILL.md");
+assert.match(ldsgSkill, /references\/platform-translation-guide\.md/);
+
+const inventory = readFile("../ldsg-components/references/inventory.md");
+assert.match(inventory, /platform-translation-guide\.md/);
+
+const decisionMatrix = readFile("../ldsg-components/references/decision-matrix.md");
+assert.match(decisionMatrix, /platform-translation-guide\.md/);
+
+const metadata = readFile("../ldsg-components/agents/openai.yaml");
+assert.match(metadata, /iOS/);
+assert.match(metadata, /Android/);
+assert.match(metadata, /Flutter/);
+
+const platformGuide = readFile("../ldsg-components/references/platform-translation-guide.md");
+assert.match(platformGuide, /Flutter/);
+assert.match(platformGuide, /top-navigation/);
+assert.match(platformGuide, /bottom-sheet/);
+
+const maintainerGuide = readFile("../MAINTAINER.md");
+assert.match(maintainerGuide, /platform-translation-guide\.md/);
 
 console.log("All ldsg-components-sync node tests passed.");

@@ -1,6 +1,7 @@
 ﻿# Decision Matrix
 
 Use this file first when the task is about choosing between neighboring LDSG components.
+For iOS, Android, or Flutter implementation/review work, pair the chosen component with [`platform-translation-guide.md`](./platform-translation-guide.md).
 
 ## Inputs
 

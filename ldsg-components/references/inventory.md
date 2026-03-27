@@ -1,6 +1,7 @@
 # Inventory
 
 Generated from `https://designsystem.line.me/LDSG/components/`.
+For iOS, Android, or Flutter implementation/review work, pair the chosen component with [`platform-translation-guide.md`](./platform-translation-guide.md).
 
 Total components: 34
 
